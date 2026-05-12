@@ -1,0 +1,72 @@
+{
+  "name": "blue-egg",
+  "version": "1.0.0",
+  "description": "macOS용 압축 파일 관리자 — ZIP, 7z, RAR 지원",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:mas": "npm run build && electron-builder --mac --config.mac.target=mas",
+    "preview": "electron-vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "build": {
+    "appId": "com.blueegg.app",
+    "productName": "blue에그",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        { "target": "dmg", "arch": ["arm64"] }
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "entitlements.plist",
+      "entitlementsInherit": "entitlements.plist",
+      "notarize": true
+    },
+    "mas": {
+      "category": "public.app-category.utilities",
+      "target": [
+        { "target": "mas", "arch": ["arm64"] }
+      ],
+      "entitlements": "entitlements.mas.plist",
+      "entitlementsInherit": "entitlements.mas.inherit.plist",
+      "hardenedRuntime": false
+    },
+    "files": [
+      "out/**/*",
+      "!node_modules/7zip-bin/{linux,win}/**"
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "bluemin2289",
+      "repo": "archive-extractor"
+    }
+  },
+  "keywords": ["archive", "zip", "7z", "rar", "macos", "압축"],
+  "author": "your-name",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tanstack/virtual-core": "^3.14.0",
+    "7zip-bin": "^5.2.0",
+    "adm-zip": "^0.5.17",
+    "electron-log": "^5.4.3",
+    "electron-updater": "^6.8.3",
+    "fflate": "^0.8.2",
+    "iconv-lite": "^0.7.2",
+    "node-7z": "^3.0.0",
+    "node-unrar-js": "^2.0.2"
+  },
+  "devDependencies": {
+    "electron": "^42.0.1",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^5.0.0",
+    "vitest": "^4.1.6"
+  }
+}

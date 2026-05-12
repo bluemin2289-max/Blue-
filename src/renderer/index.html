@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>blue에그</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- 상단 툴바 -->
+      <header class="toolbar">
+        <button id="btn-open" class="tool-btn">
+          <span class="icon">📂</span>
+          <span>열기</span>
+        </button>
+        <button id="btn-extract-all" class="tool-btn">
+          <span class="icon">📤</span>
+          <span>압축풀기</span>
+        </button>
+        <button id="btn-new-archive" class="tool-btn">
+          <span class="icon">🗜️</span>
+          <span>새 압축</span>
+        </button>
+        <button id="btn-settings" class="tool-btn">
+          <span class="icon">⚙️</span>
+          <span>설정</span>
+        </button>
+
+        <div class="toolbar-right">
+          <label class="level-label" for="compress-level">압축 레벨</label>
+          <select id="compress-level">
+            <option value="fast">빠른 압축</option>
+            <option value="normal" selected>표준 압축</option>
+            <option value="max">최대 압축</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- 드래그 앤 드롭 오버레이 -->
+      <section id="drop-overlay" class="drop-overlay hidden">
+        파일을 여기에 놓으세요
+      </section>
+
+      <!-- 업데이트 배너 (기본 숨김) -->
+      <div id="update-banner" class="update-banner hidden"></div>
+
+      <!-- 파일 테이블 -->
+      <main class="content">
+        <div class="table-wrap" id="table-wrap">
+          <table id="file-table">
+            <thead>
+              <tr>
+                <th class="col-check"><input id="check-all" type="checkbox" /></th>
+                <th data-sort="name">파일명</th>
+                <th data-sort="size">크기</th>
+                <th data-sort="modifiedAt">수정일</th>
+                <th data-sort="ratio">압축률</th>
+              </tr>
+            </thead>
+            <tbody id="file-tbody">
+              <tr>
+                <td colspan="5" class="empty">압축 파일을 열거나 파일을 드래그해서 시작하세요.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+
+      <!-- 진행률 -->
+      <section class="progress-wrap">
+        <div class="progress-label">
+          <span id="progress-text">대기중</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </section>
+
+      <!-- 상태바 -->
+      <footer class="statusbar">
+        <span id="status-left">파일 수: 0</span>
+        <span id="status-center">전체 크기: 0 B</span>
+        <span id="status-right">압축률: 0%</span>
+      </footer>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

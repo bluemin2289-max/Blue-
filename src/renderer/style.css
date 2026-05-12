@@ -1,0 +1,251 @@
+:root {
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --line: #dde3ec;
+  --line-strong: #c5cedb;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-soft: #e8efff;
+  --success: #16a34a;
+  --danger: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 64px 1fr auto 34px;
+  position: relative;
+}
+
+/* 한국어: 상단 툴바 */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.tool-btn {
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-width: 86px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tool-btn:hover {
+  background: var(--primary-soft);
+  border-color: #9fb9f6;
+}
+
+.toolbar-right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.level-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#compress-level,
+#password-input {
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  background: #fff;
+  color: var(--text);
+}
+
+#password-input {
+  width: 140px;
+}
+
+/* 한국어: 드롭 오버레이 */
+.drop-overlay {
+  position: absolute;
+  inset: 64px 12px 68px 12px;
+  border: 2px dashed var(--primary);
+  background: rgba(37, 99, 235, 0.12);
+  color: #0b3ba7;
+  font-weight: 700;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.hidden {
+  display: none;
+}
+
+/* 한국어: 파일 테이블 */
+.content {
+  padding: 10px 12px;
+  overflow: hidden;
+}
+
+.table-wrap {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 12px;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  background: #f8fafc;
+  z-index: 2;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  cursor: pointer;
+  color: #334155;
+  font-size: 12px;
+  user-select: none;
+}
+
+th.col-check,
+td.col-check {
+  width: 36px;
+  text-align: center;
+  cursor: default;
+}
+
+tbody tr:hover {
+  background: #f9fbff;
+}
+
+.row-directory .name-cell::before {
+  content: '📁 ';
+}
+
+.row-file .name-cell::before {
+  content: '📄 ';
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 8px;
+}
+
+/* 한국어: 진행률 */
+.progress-wrap {
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  padding: 8px 12px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #e5eaf2;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  transition: width 0.2s ease;
+}
+
+/* 한국어: 하단 상태바 */
+.statusbar {
+  border-top: 1px solid var(--line);
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 업데이트 배너 */
+.update-banner {
+  background: #1d4ed8;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  font-size: 13px;
+  gap: 12px;
+}
+
+.update-banner.hidden {
+  display: none;
+}
+
+.update-btn {
+  border: 1px solid rgba(255,255,255,0.5);
+  background: transparent;
+  color: #fff;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.update-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
